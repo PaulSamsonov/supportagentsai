@@ -1,0 +1,1071 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Support Agents AI - Omnichannel Customer Support Platform</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/stylesheet2?family=Geist:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #000000;
+            --secondary: #FAFAFA;
+            --accent: #0066FF;
+            --accent-light: #3385FF;
+            --text-primary: #000000;
+            --text-secondary: #666666;
+            --border: #E8E8E8;
+            --success: #00C853;
+            --highlight: #F7F7F7;
+        }
+
+        /* Radial Dot Pattern Background */
+        .radial-dots {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: radial-gradient(circle, #D0D0D0 1px, transparent 1px);
+            background-size: 24px 24px;
+            opacity: 0.4;
+            pointer-events: none;
+        }
+
+        body {
+            font-family: 'Geist', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #FFFFFF;
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+            z-index: 1000;
+            padding: 1rem 0;
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            align-items: center;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .cta-button {
+            background: var(--primary);
+            color: white;
+            padding: 0.7rem 1.5rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: background 0.3s, transform 0.2s;
+        }
+
+        .cta-button:hover {
+            background: #1a1a1a;
+            transform: translateY(-1px);
+        }
+
+        /* Hero Section */
+        .hero {
+            margin-top: 80px;
+            padding: 6rem 2rem 8rem;
+            max-width: 1400px;
+            margin-left: auto;
+            margin-right: auto;
+            position: relative;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            max-width: 1400px;
+            height: 100%;
+            background-image: radial-gradient(circle, #D8D8D8 1px, transparent 1px);
+            background-size: 32px 32px;
+            opacity: 0.3;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .hero-content {
+            max-width: 900px;
+            margin: 0 auto;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: var(--highlight);
+            padding: 0.5rem 1.2rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+            font-weight: 500;
+        }
+
+        h1 {
+            font-size: 4.5rem;
+            font-weight: 400;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            color: var(--primary);
+            letter-spacing: -0.03em;
+        }
+
+        .gradient-text {
+            font-weight: 500;
+            color: var(--accent);
+        }
+
+        .hero-description {
+            font-size: 1.3rem;
+            color: var(--text-secondary);
+            margin-bottom: 3rem;
+            line-height: 1.7;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .primary-button {
+            background: var(--primary);
+            color: white;
+            padding: 1rem 2.5rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1.05rem;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 1px solid var(--primary);
+            display: inline-block;
+        }
+
+        .primary-button:hover {
+            background: #1a1a1a;
+            transform: translateY(-1px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+        }
+
+        .secondary-button {
+            background: white;
+            color: var(--primary);
+            padding: 1rem 2.5rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1.05rem;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 1px solid var(--border);
+            display: inline-block;
+        }
+
+        .secondary-button:hover {
+            border-color: var(--primary);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+
+        /* Stats Section */
+        .stats {
+            max-width: 1200px;
+            margin: 4rem auto;
+            padding: 0 2rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 4rem;
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+            letter-spacing: -0.02em;
+        }
+
+        .stat-label {
+            font-size: 1rem;
+            color: var(--text-secondary);
+        }
+
+        /* Features Section */
+        .features {
+            padding: 8rem 2rem;
+            background: var(--secondary);
+            position: relative;
+        }
+
+        .features::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: radial-gradient(circle, #D0D0D0 1px, transparent 1px);
+            background-size: 24px 24px;
+            opacity: 0.25;
+            pointer-events: none;
+        }
+
+        .features-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 6rem;
+        }
+
+        .section-badge {
+            display: inline-block;
+            background: white;
+            padding: 0.5rem 1.2rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+            font-weight: 500;
+        }
+
+        .section-title {
+            font-size: 3rem;
+            font-weight: 400;
+            margin-bottom: 1rem;
+            letter-spacing: -0.03em;
+        }
+
+        .section-description {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 3rem;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 40px rgba(0,0,0,0.04);
+            border-color: rgba(0, 102, 255, 0.2);
+        }
+
+        .feature-icon {
+            width: 48px;
+            height: 48px;
+            background: transparent;
+            border: 1.5px solid var(--border);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .feature-icon svg {
+            width: 24px;
+            height: 24px;
+        }
+
+        .feature-title {
+            font-size: 1.4rem;
+            font-weight: 500;
+            margin-bottom: 1rem;
+            letter-spacing: -0.01em;
+        }
+
+        .feature-description {
+            color: var(--text-secondary);
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+        }
+
+        .feature-list {
+            list-style: none;
+        }
+
+        .feature-list li {
+            color: var(--text-secondary);
+            margin-bottom: 0.7rem;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .feature-list li:before {
+            content: "→";
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        /* Platform Section */
+        .platform {
+            padding: 8rem 2rem;
+        }
+
+        .platform-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .platform-grid {
+            display: grid;
+            gap: 6rem;
+        }
+
+        .platform-item {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .platform-item:nth-child(even) {
+            direction: rtl;
+        }
+
+        .platform-item:nth-child(even) > * {
+            direction: ltr;
+        }
+
+        .platform-content h3 {
+            font-size: 2.2rem;
+            font-weight: 400;
+            margin-bottom: 1.5rem;
+            letter-spacing: -0.02em;
+        }
+
+        .platform-content p {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            line-height: 1.8;
+            margin-bottom: 2rem;
+        }
+
+        .platform-features {
+            display: grid;
+            gap: 1rem;
+        }
+
+        .platform-feature-item {
+            display: flex;
+            align-items: start;
+            gap: 1rem;
+        }
+
+        .check-icon {
+            width: 24px;
+            height: 24px;
+            background: var(--success);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 0.8rem;
+            flex-shrink: 0;
+            margin-top: 0.2rem;
+        }
+
+        .platform-visual {
+            background: var(--highlight);
+            border-radius: 16px;
+            padding: 3rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 400px;
+            border: 1px solid var(--border);
+        }
+
+        .visual-placeholder {
+            font-size: 1rem;
+            color: var(--text-secondary);
+            text-align: center;
+        }
+
+        /* Integration Section */
+        .integrations {
+            padding: 8rem 2rem;
+            background: var(--secondary);
+            position: relative;
+        }
+
+        .integrations::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: radial-gradient(circle, #D0D0D0 1px, transparent 1px);
+            background-size: 24px 24px;
+            opacity: 0.25;
+            pointer-events: none;
+        }
+
+        .integrations-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .integration-logos {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 2rem;
+            margin-top: 4rem;
+        }
+
+        .integration-logo {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 500;
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .integration-logo:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.04);
+            border-color: rgba(0, 102, 255, 0.15);
+        }
+
+        /* CTA Section */
+        .cta-section {
+            padding: 8rem 2rem;
+            background: var(--primary);
+            color: white;
+        }
+
+        .cta-container {
+            max-width: 900px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .cta-section h2 {
+            font-size: 3.5rem;
+            font-weight: 400;
+            margin-bottom: 1.5rem;
+            letter-spacing: -0.03em;
+        }
+
+        .cta-section p {
+            font-size: 1.3rem;
+            margin-bottom: 3rem;
+            opacity: 0.9;
+        }
+
+        .cta-section .primary-button {
+            background: white;
+            color: var(--primary);
+        }
+
+        .cta-section .primary-button:hover {
+            background: var(--secondary);
+        }
+
+        /* Footer */
+        footer {
+            padding: 4rem 2rem 2rem;
+            background: var(--secondary);
+            border-top: 1px solid var(--border);
+        }
+
+        .footer-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 4rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-brand {
+            font-size: 1.3rem;
+            font-weight: 500;
+            margin-bottom: 1rem;
+        }
+
+        .footer-description {
+            color: var(--text-secondary);
+            line-height: 1.7;
+        }
+
+        .footer-links h4 {
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            display: block;
+            margin-bottom: 0.8rem;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid var(--border);
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            h1 {
+                font-size: 3.5rem;
+            }
+
+            .platform-item {
+                grid-template-columns: 1fr;
+            }
+
+            .platform-item:nth-child(even) {
+                direction: ltr;
+            }
+
+            .footer-container {
+                grid-template-columns: 1fr 1fr;
+                gap: 3rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .hero-description {
+                font-size: 1.1rem;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .footer-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <a href="#" class="logo">Support Agents AI</a>
+            <ul class="nav-links">
+                <li><a href="#features">Features</a></li>
+                <li><a href="#platform">Platform</a></li>
+                <li><a href="#integrations">Integrations</a></li>
+                <li><a href="#" class="cta-button">Get Started</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-badge">AI-Powered Customer Support</div>
+            <h1>The omnichannel platform for <span class="gradient-text">modern support</span></h1>
+            <p class="hero-description">
+                Transform customer interactions with AI voice agents, live chat, and seamless integrations. Support customers across every channel from one powerful platform.
+            </p>
+            <div class="hero-buttons">
+                <a href="#" class="primary-button">Start Free Trial</a>
+                <a href="#" class="secondary-button">Book a Demo</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats">
+        <div class="stat-item">
+            <div class="stat-number">40%</div>
+            <div class="stat-label">faster response times</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-number">60%</div>
+            <div class="stat-label">queries resolved by AI</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-number">24/7</div>
+            <div class="stat-label">instant availability</div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+        <div class="features-container">
+            <div class="section-header">
+                <div class="section-badge">Capabilities</div>
+                <h2 class="section-title">Everything you need to scale support</h2>
+                <p class="section-description">
+                    A complete platform that combines AI voice agents, chat support, and omnichannel management to deliver exceptional customer experiences.
+                </p>
+            </div>
+
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
+                            <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+                            <line x1="12" y1="19" x2="12" y2="23"></line>
+                            <line x1="8" y1="23" x2="16" y2="23"></line>
+                        </svg>
+                    </div>
+                    <h3 class="feature-title">AI Voice Agents</h3>
+                    <p class="feature-description">
+                        Production-ready voice AI that handles inbound calls, answers questions, and escalates complex issues to your team with full context.
+                    </p>
+                    <ul class="feature-list">
+                        <li>Natural conversation flow</li>
+                        <li>Order status and tracking</li>
+                        <li>FAQ resolution</li>
+                        <li>Smart escalation to humans</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                            <line x1="9" y1="10" x2="15" y2="10"></line>
+                            <line x1="9" y1="14" x2="13" y2="14"></line>
+                        </svg>
+                    </div>
+                    <h3 class="feature-title">Live Chat Widget</h3>
+                    <p class="feature-description">
+                        Embed a beautiful, customizable chat widget on your website. AI-powered responses with seamless handoff to live agents when needed.
+                    </p>
+                    <ul class="feature-list">
+                        <li>Real-time messaging</li>
+                        <li>AI-powered suggestions</li>
+                        <li>File sharing & screenshots</li>
+                        <li>Mobile-responsive design</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="17 1 21 5 17 9"></polyline>
+                            <path d="M3 11V9a4 4 0 0 1 4-4h14"></path>
+                            <polyline points="7 23 3 19 7 15"></polyline>
+                            <path d="M21 13v2a4 4 0 0 1-4 4H3"></path>
+                        </svg>
+                    </div>
+                    <h3 class="feature-title">Omnichannel Inbox</h3>
+                    <p class="feature-description">
+                        Manage conversations from email, chat, voice, SMS, and social media in one unified inbox. Never miss a customer message.
+                    </p>
+                    <ul class="feature-list">
+                        <li>Unified conversation view</li>
+                        <li>Cross-channel continuity</li>
+                        <li>Team collaboration tools</li>
+                        <li>Priority routing</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="3" width="7" height="7"></rect>
+                            <rect x="14" y="3" width="7" height="7"></rect>
+                            <rect x="14" y="14" width="7" height="7"></rect>
+                            <rect x="3" y="14" width="7" height="7"></rect>
+                        </svg>
+                    </div>
+                    <h3 class="feature-title">Powerful Integrations</h3>
+                    <p class="feature-description">
+                        Connect with your existing tools and workflows. Sync data with your CRM, helpdesk, e-commerce platform, and more.
+                    </p>
+                    <ul class="feature-list">
+                        <li>Shopify & WooCommerce</li>
+                        <li>Salesforce & HubSpot</li>
+                        <li>Slack & Microsoft Teams</li>
+                        <li>Custom API access</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="18" y1="20" x2="18" y2="10"></line>
+                            <line x1="12" y1="20" x2="12" y2="4"></line>
+                            <line x1="6" y1="20" x2="6" y2="14"></line>
+                        </svg>
+                    </div>
+                    <h3 class="feature-title">Analytics & Insights</h3>
+                    <p class="feature-description">
+                        Track performance, identify trends, and optimize your support operations with detailed analytics and AI-powered insights.
+                    </p>
+                    <ul class="feature-list">
+                        <li>Real-time dashboards</li>
+                        <li>Conversation analytics</li>
+                        <li>Team performance metrics</li>
+                        <li>Customer satisfaction scores</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="3"></circle>
+                            <path d="M12 1v6m0 6v6M5.6 5.6l4.2 4.2m4.4 4.4l4.2 4.2M1 12h6m6 0h6M5.6 18.4l4.2-4.2m4.4-4.4l4.2-4.2"></path>
+                        </svg>
+                    </div>
+                    <h3 class="feature-title">Smart Automation</h3>
+                    <p class="feature-description">
+                        Automate repetitive tasks and workflows. Let AI handle routine inquiries while your team focuses on complex issues.
+                    </p>
+                    <ul class="feature-list">
+                        <li>Automated ticket routing</li>
+                        <li>Smart reply suggestions</li>
+                        <li>Custom workflow triggers</li>
+                        <li>Business hours management</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Platform Section -->
+    <section class="platform" id="platform">
+        <div class="platform-container">
+            <div class="section-header">
+                <div class="section-badge">Platform</div>
+                <h2 class="section-title">Built for modern businesses</h2>
+            </div>
+
+            <div class="platform-grid">
+                <div class="platform-item">
+                    <div class="platform-content">
+                        <h3>AI Voice That Actually Works</h3>
+                        <p>
+                            Our voice AI agents understand context, handle complex conversations, and provide accurate information every time. Built specifically for customer support.
+                        </p>
+                        <div class="platform-features">
+                            <div class="platform-feature-item">
+                                <div class="check-icon">✓</div>
+                                <div>
+                                    <strong>Natural Language Understanding</strong><br>
+                                    Handles diverse accents, interruptions, and complex queries
+                                </div>
+                            </div>
+                            <div class="platform-feature-item">
+                                <div class="check-icon">✓</div>
+                                <div>
+                                    <strong>Order & Account Access</strong><br>
+                                    Real-time integration with your systems for instant information
+                                </div>
+                            </div>
+                            <div class="platform-feature-item">
+                                <div class="check-icon">✓</div>
+                                <div>
+                                    <strong>Intelligent Escalation</strong><br>
+                                    Knows when to transfer to a human with full conversation context
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="platform-visual">
+                        <div class="visual-placeholder">
+                            <svg width="300" height="300" viewBox="0 0 300 300" fill="none">
+                                <circle cx="150" cy="150" r="100" fill="#0066FF" opacity="0.05"/>
+                                <circle cx="150" cy="150" r="70" fill="#0066FF" opacity="0.08"/>
+                                <circle cx="150" cy="150" r="40" fill="#0066FF" opacity="0.12"/>
+                                <path d="M150 110 L150 190 M110 150 L190 150" stroke="#0066FF" stroke-width="2" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="platform-item">
+                    <div class="platform-content">
+                        <h3>Unified Customer View</h3>
+                        <p>
+                            See every customer interaction in one place. Full conversation history across all channels with AI-generated summaries and insights.
+                        </p>
+                        <div class="platform-features">
+                            <div class="platform-feature-item">
+                                <div class="check-icon">✓</div>
+                                <div>
+                                    <strong>Complete Conversation History</strong><br>
+                                    Voice, chat, email, and social in one timeline
+                                </div>
+                            </div>
+                            <div class="platform-feature-item">
+                                <div class="check-icon">✓</div>
+                                <div>
+                                    <strong>Customer Context</strong><br>
+                                    Purchase history, preferences, and past issues at your fingertips
+                                </div>
+                            </div>
+                            <div class="platform-feature-item">
+                                <div class="check-icon">✓</div>
+                                <div>
+                                    <strong>AI-Powered Summaries</strong><br>
+                                    Instant recap of long conversations and key action items
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="platform-visual">
+                        <div class="visual-placeholder">
+                            <svg width="300" height="300" viewBox="0 0 300 300" fill="none">
+                                <rect x="50" y="50" width="200" height="40" rx="8" fill="#0066FF" opacity="0.08"/>
+                                <rect x="50" y="110" width="150" height="40" rx="8" fill="#0066FF" opacity="0.12"/>
+                                <rect x="50" y="170" width="180" height="40" rx="8" fill="#0066FF" opacity="0.08"/>
+                                <rect x="50" y="230" width="120" height="40" rx="8" fill="#0066FF" opacity="0.12"/>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="platform-item">
+                    <div class="platform-content">
+                        <h3>E-commerce Native</h3>
+                        <p>
+                            Built for online businesses. Deep integrations with Shopify, WooCommerce, and major e-commerce platforms for seamless order management.
+                        </p>
+                        <div class="platform-features">
+                            <div class="platform-feature-item">
+                                <div class="check-icon">✓</div>
+                                <div>
+                                    <strong>Order Tracking & Updates</strong><br>
+                                    Real-time order status and shipping information
+                                </div>
+                            </div>
+                            <div class="platform-feature-item">
+                                <div class="check-icon">✓</div>
+                                <div>
+                                    <strong>Returns & Exchanges</strong><br>
+                                    Automated return processing and label generation
+                                </div>
+                            </div>
+                            <div class="platform-feature-item">
+                                <div class="check-icon">✓</div>
+                                <div>
+                                    <strong>Product Recommendations</strong><br>
+                                    AI-powered upsell and cross-sell suggestions
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="platform-visual">
+                        <div class="visual-placeholder">
+                            <svg width="300" height="300" viewBox="0 0 300 300" fill="none">
+                                <rect x="75" y="75" width="150" height="150" rx="12" fill="#0066FF" opacity="0.03" stroke="#0066FF" stroke-width="1.5"/>
+                                <circle cx="150" cy="120" r="20" fill="#0066FF" opacity="0.1"/>
+                                <rect x="110" y="160" width="80" height="8" rx="4" fill="#0066FF" opacity="0.08"/>
+                                <rect x="110" y="180" width="60" height="8" rx="4" fill="#0066FF" opacity="0.08"/>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Integrations Section -->
+    <section class="integrations" id="integrations">
+        <div class="integrations-container">
+            <div class="section-header">
+                <div class="section-badge">Integrations</div>
+                <h2 class="section-title">Connect with your favorite tools</h2>
+                <p class="section-description">
+                    Seamlessly integrate with the tools you already use. Sync data, automate workflows, and deliver better support across your entire tech stack.
+                </p>
+            </div>
+
+            <div class="integration-logos">
+                <div class="integration-logo">Shopify</div>
+                <div class="integration-logo">Salesforce</div>
+                <div class="integration-logo">HubSpot</div>
+                <div class="integration-logo">Slack</div>
+                <div class="integration-logo">Zendesk</div>
+                <div class="integration-logo">Stripe</div>
+                <div class="integration-logo">WooCommerce</div>
+                <div class="integration-logo">Mailchimp</div>
+                <div class="integration-logo">Google Workspace</div>
+                <div class="integration-logo">Microsoft Teams</div>
+                <div class="integration-logo">Discord</div>
+                <div class="integration-logo">API Access</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="cta-container">
+            <h2>Ready to transform your support?</h2>
+            <p>Join hundreds of businesses delivering exceptional customer experiences with AI-powered support.</p>
+            <a href="#" class="primary-button">Start Your Free Trial</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-about">
+                <div class="footer-brand">Support Agents AI</div>
+                <p class="footer-description">
+                    The complete omnichannel support platform powered by AI. Voice agents, live chat, and seamless integrations for modern businesses.
+                </p>
+            </div>
+
+            <div class="footer-links">
+                <h4>Product</h4>
+                <ul>
+                    <li><a href="#">AI Voice Agents</a></li>
+                    <li><a href="#">Live Chat</a></li>
+                    <li><a href="#">Integrations</a></li>
+                    <li><a href="#">Pricing</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-links">
+                <h4>Company</h4>
+                <ul>
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Careers</a></li>
+                    <li><a href="#">Blog</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-links">
+                <h4>Resources</h4>
+                <ul>
+                    <li><a href="#">Documentation</a></li>
+                    <li><a href="#">API Reference</a></li>
+                    <li><a href="#">Help Center</a></li>
+                    <li><a href="#">Status</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            © 2025 Support Agents AI. All rights reserved.
+        </div>
+    </footer>
+</body>
+</html>
